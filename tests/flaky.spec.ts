@@ -7,9 +7,11 @@ test('Login multiple times sucessfully @c1', async ({ page }) => {
   await page.locator(`//*[@href='/challenge1.html']`).click();
   // Login multiple times
   for (let i = 1; i <= 3; i++) {
+    await page.waitForSelector(`[class*="show"]`, { state: 'hidden' });
     await page.locator('#email').fill(`test${i}@example.com`);
     await page.locator('#password').fill(`password${i}`);
     await page.locator('#submitButton').click();
+    await page.waitForSelector(`[class*="show"]`, { state: 'visible' });
     await expect(page.locator(`#successMessage`)).toContainText('Successfully submitted!');
     await expect(page.locator(`#successMessage`)).toContainText(`Email: test${i}@example.com`);
     await expect(page.locator(`#successMessage`)).toContainText(`Password: password${i}`);
