@@ -58,7 +58,7 @@ test('Forgot password @c3', async ({ page }) => {
 test('Login and logout @c4', async ({ page }) => {
   await page.goto('/');
   await page.locator(`//*[@href='/challenge4.html']`).click();
-  // Wait until the app is ready by checking a isAppReady multiple times
+  // Wait until the app is ready by checking if isAppReady equals true multiple times
   await page.waitForFunction(() => {
   const now = Date.now();
   if (!window.arrayOfChecks) window.arrayOfChecks = [];
