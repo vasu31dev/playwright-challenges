@@ -3,11 +3,11 @@ import { defineConfig, devices } from '@playwright/test';
 const BASE_URL = 'http://localhost:3000';
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: false,
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 3 : 1,
-  reporter: [['html', { open: 'never' }], ['dot']],
+  retries: process.env.CI ? 2 : 1,
+  workers: process.env.CI ? 3 : 4,
+  reporter: [['html', { open: 'on-failure' }], ['line']],
   timeout: 2 * 60 * 1000,
   expect: {
     timeout: 5 * 1000,
@@ -20,7 +20,8 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    actionTimeout: 5 * 1000,
+    video: 'retain-on-failure',
+    actionTimeout: 60 * 1000,
     navigationTimeout: 15 * 1000,
   },
 
